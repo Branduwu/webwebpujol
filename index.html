@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EA3. Aplicaciones ofimáticas | Blog UVEG</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Open+Sans:wght@400;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #0f172a;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #1a56a0 100%);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .site-header::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+      top: -200px; right: -100px;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 36px 40px 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .blog-tag {
+      display: inline-block;
+      background: rgba(59,130,246,0.25);
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(147,197,253,0.3);
+      margin-bottom: 14px;
+    }
+
+    .site-header h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f0f9ff;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .site-header .subtitle {
+      color: #7dd3fc;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .page-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* ── AUTHOR CARD ── */
+    .author-card {
+      background: white;
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .author-banner {
+      height: 10px;
+      background: linear-gradient(90deg, #1a56a0, #2563eb, #3b82f6, #60a5fa);
+    }
+
+    .author-body {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 36px;
+    }
+
+    .author-photo-wrap {
+      flex-shrink: 0;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 4px solid #2563eb;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.35);
+    }
+
+    .author-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .author-info {
+      flex: 1;
+    }
+
+    .author-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .author-meta {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 12px;
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    .author-meta .meta-label {
+      font-weight: 700;
+      color: #1e40af;
+      white-space: nowrap;
+    }
+
+    .author-meta .meta-blank {
+      border-bottom: 1.5px solid #cbd5e1;
+      min-width: 160px;
+      display: inline-block;
+      color: #94a3b8;
+      font-style: italic;
+      font-size: 12px;
+      padding-bottom: 1px;
+    }
+
+    .author-meta .meta-value {
+      color: #374151;
+    }
+
+    /* ── ENTRY CARD ── */
+    .entry-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .entry-hero {
+      background: linear-gradient(135deg, #1e3a5f 0%, #1a56a0 50%, #2563eb 100%);
+      padding: 36px 40px;
+      position: relative;
+    }
+
+    .entry-hero::after {
+      content: '"';
+      position: absolute;
+      right: 40px; bottom: -20px;
+      font-family: 'Merriweather', serif;
+      font-size: 120px;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .entry-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(191,219,254,0.3);
+      margin-bottom: 12px;
+    }
+
+    .entry-hero h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 26px;
+      color: white;
+      line-height: 1.3;
+    }
+
+    /* ── BODY ── */
+    .entry-body {
+      padding: 44px 40px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 38px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 18px;
+    }
+
+    .section-title .num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px; height: 32px;
+      background: #2563eb;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .section p {
+      font-size: 15px;
+      color: #374151;
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    /* ── SUBSECTION ── */
+    .subsection {
+      margin-bottom: 26px;
+    }
+
+    .subsection h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 8px 14px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 12px;
+    }
+
+    .subsection p {
+      font-size: 15px;
+      color: #374151;
+      line-height: 1.85;
+      margin-bottom: 10px;
+    }
+
+    /* ── LISTS ── */
+    .styled-list {
+      padding-left: 6px;
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .styled-list li {
+      font-size: 14.5px;
+      color: #374151;
+      line-height: 1.75;
+      margin-bottom: 8px;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .styled-list.numbered li {
+      counter-increment: list-counter;
+    }
+
+    .styled-list.numbered { counter-reset: list-counter; }
+
+    .styled-list.numbered li::before {
+      content: counter(list-counter);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 18px; height: 18px;
+      background: #2563eb;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 18px;
+    }
+
+    .styled-list.bulleted li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #2563eb;
+      font-size: 13px;
+    }
+
+    .styled-list li strong {
+      color: #1e3a5f;
+    }
+
+    /* ── ACCESS BOX ── */
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .access-item {
+      background: #f8faff;
+      border: 1px solid #dbeafe;
+      border-top: 3px solid;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .access-item:nth-child(1) { border-top-color: #60a5fa; }
+    .access-item:nth-child(2) { border-top-color: #34d399; }
+    .access-item:nth-child(3) { border-top-color: #f59e0b; }
+
+    .access-item .access-icon { font-size: 22px; margin-bottom: 6px; }
+    .access-item .access-name { font-weight: 700; font-size: 13px; color: #1e3a5f; margin-bottom: 4px; }
+    .access-item .access-desc { font-size: 12px; color: #64748b; line-height: 1.5; }
+
+    /* ── IMPORTANCE BOX ── */
+    .importance-box {
+      background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .importance-box p {
+      font-size: 15px;
+      color: #1e3a5f;
+      line-height: 1.85;
+      margin-bottom: 12px;
+    }
+
+    .importance-box p:last-child { margin-bottom: 0; }
+
+    /* ── CONCLUSION ── */
+    .conclusion-box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conclusion-box::before {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+      top: -100px; right: -80px;
+      pointer-events: none;
+    }
+
+    .conclusion-box p {
+      font-size: 15px;
+      color: #cbd5e1;
+      line-height: 1.85;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .conclusion-box p:last-child { margin-bottom: 0; }
+
+    .conclusion-box p strong {
+      color: #93c5fd;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 36px 0;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    .divider-dot {
+      width: 8px; height: 8px;
+      background: #2563eb;
+      border-radius: 50%;
+    }
+
+    /* ── DRIVE SECTION ── */
+    .drive-section {
+      margin-top: 36px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 32px;
+    }
+
+    .drive-box {
+      background: #f0fdf4;
+      border: 1.5px dashed #86efac;
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+
+    .drive-box p {
+      font-size: 13.5px;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
+    .drive-link-blank {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 1px solid #d1fae5;
+      border-radius: 6px;
+      padding: 12px 16px;
+    }
+
+    .drive-link-blank .drive-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .drive-link-blank span {
+      font-size: 13px;
+      color: #9ca3af;
+      font-style: italic;
+    }
+
+    /* ── FOOTER ── */
+    .page-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #475569;
+      margin-top: 32px;
+      padding: 0 20px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .author-body { flex-direction: column; text-align: center; }
+      .author-meta { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+      .entry-body { padding: 28px 22px; }
+      .entry-hero { padding: 26px 22px; }
+      .header-inner { padding: 26px 22px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SITE HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="blog-tag">Blog Escolar &mdash; UVEG</div>
+      <h1>Aplicaciones ofim&aacute;ticas en la nube</h1>
+      <p class="subtitle">Aplicaciones Web v2 &nbsp;&middot;&nbsp; Universidad Virtual del Estado de Guanajuato</p>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+
+    <!-- AUTHOR CARD -->
+    <div class="author-card">
+      <div class="author-banner"></div>
+      <div class="author-body">
+        <div class="author-photo-wrap">
+          <img src="foto_eduardo.jpeg" alt="Eduardo Salazar Flores" />
+        </div>
+        <div class="author-info">
+          <div class="author-name">Eduardo Salazar Flores</div>
+          <div class="author-meta">
+            <span class="meta-label">Matr&iacute;cula:</span>
+            <span class="meta-blank">&nbsp;(escribir matr&iacute;cula)</span>
+
+            <span class="meta-label">Nivel acad&eacute;mico:</span>
+            <span class="meta-value">Preparatoria en l&iacute;nea &mdash; UVEG</span>
+
+            <span class="meta-label">Instituci&oacute;n:</span>
+            <span class="meta-value">Universidad Virtual del Estado de Guanajuato</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTRY CARD -->
+    <div class="entry-card">
+
+      <div class="entry-hero">
+        <div class="entry-badge">Evidencia de Aprendizaje</div>
+        <h2>EA3. Aplicaciones ofim&aacute;ticas</h2>
+      </div>
+
+      <div class="entry-body">
+
+        <!-- 1. INTRODUCCIÓN -->
+        <div class="section">
+          <div class="section-title">
+            <span class="num">1</span> Introducci&oacute;n
+          </div>
+          <p>
+            Hoy en d&iacute;a, es casi imposible imaginar nuestra vida sin internet. Revisamos correos, hacemos tareas,
+            guardamos fotos y trabajamos en documentos, todo desde una pantalla. Pero detr&aacute;s de todo eso
+            existe una tecnolog&iacute;a que lo hace posible: <strong>la computaci&oacute;n en la nube</strong>.
+          </p>
+          <p>
+            En esta entrada del blog vamos a explorar qu&eacute; son las aplicaciones ofim&aacute;ticas en la nube,
+            c&oacute;mo funcionan, qu&eacute; las hace especiales y por qu&eacute; se han vuelto una herramienta
+            indispensable tanto en la escuela como en el trabajo. Tambi&eacute;n veremos conceptos como los
+            sistemas operativos, las aplicaciones web y los servicios de almacenamiento m&aacute;s populares.
+          </p>
+        </div>
+
+        <div class="divider"><div class="divider-dot"></div></div>
+
+        <!-- 2. DESARROLLO -->
+        <div class="section">
+          <div class="section-title">
+            <span class="num">2</span> Desarrollo del tema
+          </div>
+
+          <div class="subsection">
+            <h4>¿Qu&eacute; es la nube?</h4>
+            <p>
+              Cuando hablamos de &ldquo;la nube&rdquo; en tecnolog&iacute;a, no nos referimos a las nubes del cielo.
+              La nube es un conjunto de servidores conectados a internet que almacenan informaci&oacute;n y ejecutan
+              programas de manera remota. Gracias a esto, podemos acceder a nuestros archivos o usar aplicaciones
+              desde cualquier dispositivo con conexi&oacute;n a internet, sin necesidad de tener todo instalado
+              en nuestra propia computadora.
+            </p>
+          </div>
+
+          <div class="subsection">
+            <h4>¿Qu&eacute; es una nube h&iacute;brida?</h4>
+            <p>
+              La <strong>nube h&iacute;brida</strong> combina dos tipos de infraestructura: la <em>nube
+              p&uacute;blica</em> (que ofrecen empresas como Google o Microsoft para cualquier usuario) y la
+              <em>nube privada</em> (que administra una sola empresa de forma exclusiva). Permite aprovechar
+              lo mejor de ambas: guardar informaci&oacute;n confidencial de manera privada y, al mismo tiempo,
+              usar servicios p&uacute;blicos para otras tareas.
+            </p>
+          </div>
+
+          <div class="subsection">
+            <h4>¿A qui&eacute;n se le atribuye el concepto de computaci&oacute;n en la nube?</h4>
+            <p>
+              El concepto se le atribuye principalmente a <strong>John McCarthy</strong>, cient&iacute;fico
+              inform&aacute;tico que en 1961 propuso que la computaci&oacute;n podr&iacute;a ofrecerse como un
+              servicio p&uacute;blico, igual que el agua o la electricidad. Sin embargo, fue <strong>Amazon</strong>
+              quien lo populariz&oacute; comercialmente con el lanzamiento de <em>Amazon Web Services (AWS)</em>
+              en 2006, dando inicio a la era moderna de la nube.
+            </p>
+          </div>
+
+          <div class="subsection">
+            <h4>Ocho caracter&iacute;sticas de las aplicaciones en la nube</h4>
+            <p>Las aplicaciones en la nube se distinguen por las siguientes caracter&iacute;sticas:</p>
+            <ul class="styled-list numbered">
+              <li><strong>Acceso desde cualquier lugar:</strong> Solo se necesita internet y un dispositivo.</li>
+              <li><strong>Disponibilidad constante:</strong> Funcionan casi las 24 horas del d&iacute;a, los 7 d&iacute;as de la semana.</li>
+              <li><strong>Actualizaci&oacute;n autom&aacute;tica:</strong> Se actualizan solas sin intervenci&oacute;n del usuario.</li>
+              <li><strong>Almacenamiento en l&iacute;nea:</strong> Los archivos se guardan en servidores remotos.</li>
+              <li><strong>Colaboraci&oacute;n en tiempo real:</strong> Varias personas pueden trabajar al mismo tiempo en un documento.</li>
+              <li><strong>Escalabilidad:</strong> Se adaptan f&aacute;cilmente a las necesidades del usuario.</li>
+              <li><strong>Seguridad de datos:</strong> Cuentan con cifrado y copias de seguridad autom&aacute;ticas.</li>
+              <li><strong>Ahorro de recursos:</strong> No requieren instalar programas pesados en el dispositivo.</li>
+            </ul>
+          </div>
+
+          <div class="subsection">
+            <h4>¿Qu&eacute; es un sistema operativo y para qu&eacute; sirve?</h4>
+            <p>
+              Un <strong>sistema operativo (SO)</strong> es el programa principal que controla y gestiona todos
+              los recursos de una computadora. Es el intermediario entre el hardware (partes f&iacute;sicas como
+              el procesador y la memoria) y los programas que usamos. Sin un sistema operativo no podr&iacute;amos
+              usar ning&uacute;n otro software. Los m&aacute;s conocidos son <em>Windows</em>, <em>macOS</em>
+              y <em>Linux</em>.
+            </p>
+          </div>
+
+          <div class="subsection">
+            <h4>Diferencia entre un sistema operativo y uno m&oacute;vil</h4>
+            <p>
+              La diferencia principal est&aacute; en el dispositivo para el que fueron dise&ntilde;ados.
+              Un sistema operativo de computadora est&aacute; pensado para equipos de escritorio o laptops,
+              con mayor potencia. Un <strong>sistema operativo m&oacute;vil</strong>, en cambio, est&aacute;
+              optimizado para smartphones y tabletas: funciona con pantallas t&aacute;ctiles, consume menos
+              bater&iacute;a y se adapta a recursos m&aacute;s limitados. Los m&aacute;s conocidos son
+              <em>Android</em> e <em>iOS</em>.
+            </p>
+          </div>
+
+          <div class="subsection">
+            <h4>¿En qu&eacute; dispositivos se usa Android?</h4>
+            <p>Android es el SO m&oacute;vil m&aacute;s usado del mundo y est&aacute; presente en:</p>
+            <ul class="styled-list bulleted">
+              <li>Smartphones y tabletas electr&oacute;nicas</li>
+              <li>Relojes inteligentes (<em>smartwatches</em>)</li>
+              <li>Televisores inteligentes (<em>Smart TVs</em>)</li>
+              <li>Sistemas de entretenimiento en autom&oacute;viles</li>
+            </ul>
+          </div>
+
+          <div class="subsection">
+            <h4>Tres aplicaciones web</h4>
+            <p>
+              Una <strong>aplicaci&oacute;n web</strong> es un programa que funciona directamente desde el
+              navegador de internet, sin instalarse. Tres ejemplos:
+            </p>
+            <ul class="styled-list numbered">
+              <li><strong>Google Docs:</strong> Permite crear y editar documentos de texto en l&iacute;nea de forma colaborativa.</li>
+              <li><strong>Canva:</strong> Herramienta de dise&ntilde;o gr&aacute;fico que funciona completamente desde el navegador.</li>
+              <li><strong>Gmail:</strong> Servicio de correo electr&oacute;nico de Google, accesible desde cualquier navegador sin instalar nada.</li>
+            </ul>
+          </div>
+
+          <div class="subsection">
+            <h4>Niveles de acceso al compartir en Google Drive</h4>
+            <p>Al compartir un documento en Google Drive se pueden elegir tres niveles de acceso:</p>
+            <div class="access-grid">
+              <div class="access-item">
+                <div class="access-icon">&#128065;</div>
+                <div class="access-name">Lector</div>
+                <div class="access-desc">Solo puede ver el documento, sin modificar ni comentar.</div>
+              </div>
+              <div class="access-item">
+                <div class="access-icon">&#128172;</div>
+                <div class="access-name">Comentador</div>
+                <div class="access-desc">Puede leer y agregar comentarios, pero no editar el contenido.</div>
+              </div>
+              <div class="access-item">
+                <div class="access-icon">&#9999;</div>
+                <div class="access-name">Editor</div>
+                <div class="access-desc">Acceso completo: puede leer, comentar y modificar el documento.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h4>¿Para qu&eacute; sirve Dropbox?</h4>
+            <p>
+              <strong>Dropbox</strong> es un servicio de almacenamiento en la nube que permite guardar archivos
+              y acceder a ellos desde cualquier dispositivo. Es como tener una carpeta en tu computadora, pero
+              en internet. Si tu equipo se da&ntilde;a o se pierde, tus archivos siguen disponibles. Adem&aacute;s,
+              facilita compartir carpetas o documentos con otras personas de manera sencilla.
+            </p>
+          </div>
+
+          <div class="subsection">
+            <h4>¿Qu&eacute; es OneDrive?</h4>
+            <p>
+              <strong>OneDrive</strong> es el servicio de almacenamiento en la nube de <em>Microsoft</em>.
+              Viene integrado con Windows y con las aplicaciones de Microsoft Office (Word, Excel, PowerPoint),
+              lo que facilita guardar y acceder a los archivos desde cualquier lugar. Al igual que Dropbox y
+              Google Drive, permite compartir y trabajar de manera colaborativa en documentos.
+            </p>
+          </div>
+        </div>
+
+        <div class="divider"><div class="divider-dot"></div></div>
+
+        <!-- 3. IMPORTANCIA -->
+        <div class="section">
+          <div class="section-title">
+            <span class="num">3</span> Importancia de las aplicaciones en la nube
+          </div>
+          <div class="importance-box">
+            <p>
+              Las aplicaciones ofim&aacute;ticas en la nube han transformado la manera en que estudiamos y
+              trabajamos. Ya no es necesario cargar una memoria USB para entregar una tarea ni preocuparnos
+              por perder un trabajo importante si la computadora falla, porque todo queda guardado
+              autom&aacute;ticamente en internet.
+            </p>
+            <p>
+              En el &aacute;mbito escolar, herramientas como Google Docs o Google Drive se han vuelto
+              esenciales para trabajar en equipo, organizar la informaci&oacute;n y entregar evidencias.
+              Al poder acceder desde un tel&eacute;fono, una tableta o cualquier computadora, el aprendizaje
+              ya no est&aacute; limitado a un lugar f&iacute;sico. Por eso, conocer y saber usar estas
+              aplicaciones es una habilidad digital fundamental hoy en d&iacute;a.
+            </p>
+          </div>
+        </div>
+
+        <div class="divider"><div class="divider-dot"></div></div>
+
+        <!-- 4. CONCLUSIÓN -->
+        <div class="section">
+          <div class="section-title">
+            <span class="num">4</span> Conclusi&oacute;n
+          </div>
+          <div class="conclusion-box">
+            <p>
+              Las aplicaciones ofim&aacute;ticas en la nube representan una de las herramientas m&aacute;s
+              importantes de la era digital. Desde guardar archivos en <strong>Dropbox</strong> u
+              <strong>OneDrive</strong>, hasta crear documentos compartidos en <strong>Google Docs</strong>,
+              estas tecnolog&iacute;as nos facilitan la vida en muchos aspectos.
+            </p>
+            <p>
+              Entender qu&eacute; es la nube, c&oacute;mo funcionan los sistemas operativos y qu&eacute; son
+              las aplicaciones web nos da las bases para usar la tecnolog&iacute;a de forma m&aacute;s
+              inteligente y responsable. En un mundo cada vez m&aacute;s conectado, estas habilidades ya
+              no son opcionales: son <strong>necesarias</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5. GOOGLE DRIVE -->
+        <div class="drive-section">
+          <div class="section-title">
+            <span class="num" style="background:#16a34a;">5</span> Enlace del documento en Google Drive
+          </div>
+          <div class="drive-box">
+            <p>Pegar aqu&iacute; el enlace del documento de Google Drive correspondiente a esta evidencia:</p>
+            <div class="drive-link-blank">
+              <span class="drive-icon">&#128279;</span>
+              <span>https://docs.google.com/... &nbsp;&mdash;&nbsp; (pegar enlace aqu&iacute;)</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /entry-body -->
+    </div><!-- /entry-card -->
+
+    <div class="page-footer">
+      Blog escolar &mdash; Aplicaciones Web v2 &mdash; UVEG &nbsp;&middot;&nbsp;
+      Eduardo Salazar Flores &nbsp;&middot;&nbsp; 2026
+    </div>
+
+  </div><!-- /page-wrap -->
+
+</body>
+</html>
